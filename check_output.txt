@@ -1,0 +1,19 @@
+constant [0.83524665269800 +/- 3e-19] quadratic budget [0.0092605756397131 +/- 4.34e-17]
+squares 42691 depth 17
+thermal peak [2.5756789099203310864395 +/- 2.85e-23] [1.5234356155254422927533 +/- 2.27e-23]
+curvature integral [0.190168431995657648 +/- 1.26e-20]
+net quadratic decrease from upper intercept [0.00294253260887289556 +/- 7.69e-22]
+mass retained above [0.833533601271 +/- 4.29e-13] thermal loss coefficient above [0.0121244754042 +/- 4.41e-14]
+single Lorentzian maximum [0.680073259469339609 +/- 6.08e-20]
+dilute trial [0.83524255272042720 +/- 3.57e-18]
+finite trial 1 / 1000 [0.83524251955860484 +/- 5.04e-18]
+finite trial 40 / 1000 [0.83518945959804640 +/- 6.68e-18]
+finite trial 70 / 1000 [0.83507973915983174 +/- 3.91e-18]
+finite trial 500 / 1000 [0.82617604268711492 +/- 5.90e-18]
+finite trial 999 / 1000 [0.7919739598797092 +/- 3.67e-17]
+10 independent channel integrals matched
+static residues matched for three transformed responses
+constant [0.83524665269800 +/- 3e-19] quadratic budget [0.0092605756397131 +/- 4.34e-17]
+constant [0.80000000000000 +/- 3e-19] quadratic budget 0
+constant [0.83400000000000 +/- 3e-19] quadratic budget 0
+16 invalid or insufficient certificates rejected

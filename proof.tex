@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\usepackage[scaled=.93]{helvet}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Heat transfer per unit static reflection},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{green}NEAR-FIELD HEAT \quad / \quad PASSIVE MEDIA}
+\fancyhead[R]{\sffamily\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\sffamily\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\DeclareMathOperator{\erf}{erf}\DeclareMathOperator{\erfc}{erfc}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Li}{\operatorname{Li}_2}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\cP}{\mathcal P}
+\thispagestyle{plain}
+{\sffamily\color{green}RADIATIVE TRANSPORT \quad / \quad QUESTION AND PARTIAL RESULTS}
+\bigskip
+
+{\huge\bfseries\color{ink}Heat transfer per unit static reflection\par}
+\medskip
+Xinglang Zhang (Independent Researcher) \quad and \quad Zhiqing Cui (HKUST)
+
+{\small Equal proposer contributions (50\% each) \quad / \quad 26 December 2026}
+
+\subt{The question}
+Two identical planar half-spaces exchange heat across a vacuum gap. In the local electrostatic model, more static response buys more spectral weight. It can also spread the heat transfer away from the best thermal frequency. Is the optimum per unit of static reflection strictly decreasing?
+
+Write $u=(\hbar\omega/k_BT)^2$. Take any finite positive Borel measure $\nu$ with compact support in $(0,\infty)$ and
+\[
+ r(z)=\int\frac{\dd\nu(t)}{t-z},\qquad
+ r(0)=\int\frac{\dd\nu(t)}t=s,\quad 0<s<1.
+\]
+Use its boundary value from above almost everywhere. For $q$ equal to the in-plane wavenumber times the gap, put
+\[
+ F(r)=\int_0^\infty q\,
+ \frac{4(\im r)^2\ee^{-2q}}{|1-r^2\ee^{-2q}|^2}\dd q,\qquad
+ J(x)=\frac{x^3}{[2\sinh(x/2)]^2},\quad W(u)=\frac{J(\sqrt u)}{\max_{x>0}J(x)} .
+\]
+Set $F=0$ on the real axis, disregarding isolated undefined channel values. Define
+\[
+ P(s)=\sup_{\nu:\,r(0)=s}\frac1{\pi s}\int_0^\infty W(u)F(r(u))\frac{\dd u}{u}.
+\]
+\textbf{Prove or disprove that $P(s_1)>P(s_2)$ whenever $0<s_1<s_2<1$.}
+
+\subt{Results offered for review}
+We obtain a limit $A=P(0+)$ and the bounds
+\[
+ \begin{gathered}
+ 0.8352425527<A<0.835246653,\qquad A-P(s)=\Theta(s^2)\quad(s\downarrow0),\\
+ P(s)\le\min\{A-0.002s^2,\ 0.835246653-0.00294s^2\}\qquad(0<s<1).
+ \end{gathered}
+\]
+This compares every finite response to the dilute limit. Comparing nearby positive responses remains open in our analysis.
+
+\page{1 \quad Conductance and normalization}
+Let the common temperature be $T$ in linear response and the gap be $d$. In the electrostatic evanescent $p$ channel the reflection amplitude is $r=(\epsilon-1)/(\epsilon+1)$. The spectral integral in \cite{zm,p} gives the conductance per area in the model as
+\[
+ \frac{k_B^2T}{4\pi^2\hbar d^2}
+ \int_0^\infty\left(\frac{x}{2\sinh(x/2)}\right)^2 F(r(x^2))\dd x .
+\]
+Thus its supremum is $k_B^2 T (\max J)s P(s)/(8\pi\hbar d^2)$. All constants in the question refer to $P$, so even the explicit $\pi$ matters. The peak $p$ of $J$ solves $p=3\tanh(p/2)$ and is $2.5756789099\ldots$, consistent with the Wien calculation in \cite{zm}. Strict concavity of the right side for $p>0$ gives uniqueness.
+
+The admissible class specifies dispersion in squared frequency. It includes continuous absorption bands. No common compact interval or bound on the number of bands is imposed. Each response gives $\epsilon=(1+r)/(1-r)$ with positive imaginary part in the upper $z$ half-plane, analytic on the negative axis, tending to one at infinity. Section 3 shows that $\epsilon-1$ also has a positive Stieltjes representation. We use the real-frequency boundary values with positive frequency. We make no claim for spatial dispersion, retardation, magnetic response or dissimilar bodies.
+
+Zhang and Miller \cite{zm} searched across oscillator models. Pascale and Papadakis \cite{p} derived the dilogarithm formula and optimized loss in polariton models. Zhang, Monticone and Miller \cite{zmm} used a low-frequency sum rule for general scattering bodies. Here we fix the static surface reflection and compare the best achievable normalized conductance across different static values.
+
+\subt{Plan}
+Sections 2--5 establish the numerical bounds and a uniform estimate with a numerical intercept. Sections 6--10 identify the true intercept via a harmonic obstacle and bound the loss relative to it. Sections 11--14 give the constructive band, the single-line comparison and details of the numerical certificates. The two half-spaces use exactly the same response throughout.
+
+\page{2 \quad The channel integral}
+Write $r=X+iY$ with $Y>0$. By symmetry take $X\ge0$. Set $B=F/Y$. For $X>0$,
+\[
+ B(X,Y)=\frac{\im h(r)}{X},\qquad
+ h(r)=\tfrac12\Li(r^2),\qquad h'(r)=-\frac{\log(1-r^2)}r .
+\]
+Indeed $4Y^2\ee^{-2q}/|1-r^2\ee^{-2q}|^2$ equals $2Y/X$ times the imaginary part of $r^2\ee^{-2q}/(1-r^2\ee^{-2q})$. Geometric summation after integration with weight $q$ gives $\Li(r^2)/4$ for the latter complex integral. Continue analytically off the cut $[1,\infty)$ in $r^2$. This recovers \cite[Eq.~(4)]{p} with the physical prefactor removed.
+
+At $X=0$ the continuous value is $\log(1+Y^2)/Y$. At $Y=0$, $X>0$, take $\pi\max(\log X,0)/X$ for $B$. At the origin take zero. These limits follow from the derivative, continuity at the branch point, and the imaginary part of the upper lip of the cut. In particular $F=YB$ is continuous on the closed half-plane.
+
+For $r=R(\sin\theta+i\cos\theta)$, $0<\theta<\pi/2$, angular differentiation gives
+\[
+ B=\frac{1}{R\sin\theta}\int_0^\theta
+                 \log|1+R^2\ee^{-2it}|\dd t .
+\]
+Consequently
+\[
+ 0\le B\le\frac{\pi\log(1+R^2)}{2R}\le\frac{\pi}{2},\qquad
+ F\le \log(1+R^2).
+\]
+Use $\theta\cot\theta\le1$ and $\log(1+R^2)\le R$ by differentiation. In particular $B$ vanishes uniformly at infinity. At $R=2$ we have $B\ge(\log 3)/2$ by the reverse triangle inequality. At $R\le0.3$ we have $B\le0.3\pi/2$. The strict separation of these two bounds will give a common neighborhood of harmonicity.
+
+\page{3 \quad Sum rules and a pointwise bound}
+We use standard Herglotz representation, Fatou boundary values and Stieltjes inversion. In particular an analytic self-map of $\HH=\{\im z>0\}$ real analytic across the real line outside a compact set, with expansion $-m/z+O(z^{-2})$ at infinity, is the Cauchy transform of a positive measure of mass $m$ supported in that set. Indeed inversion excludes the complementary intervals, and the expansion eliminates the constant and linear terms. Boundary imaginary part divided by $\pi$ gives the density of the absolutely continuous part. Singular mass is allowed.
+
+For $|t|\le1$, $r_t=r/(1-tr)$ maps $\HH$ into itself, is real analytic near the nonpositive axis and retains the expansion at infinity. It has the same total mass and its static value is $s/(1-ts)$. Thus
+\[
+ \frac1\pi\int_0^\infty\frac{Y(u)}{|1-tr(u)|^2}\frac{\dd u}{u}
+ \le\frac{s}{1-ts}.
+\]
+Boundary exceptions at a specified pole have measure zero by finiteness of the boundary values of $r_t$ almost everywhere. The sign of the inequality accounts for any singular mass. Taking $t=1$ also proves the assertion about $\epsilon-1=2r_1$.
+
+Use the positive weights and nonnegative nodes $(c_j,t_j)$ in \texttt{atoms.json}, with each stored row ordered as $[1000t_j,10^{12}c_j]$. Write
+\[
+ D(r)=\sum_j\frac{c_j}{2}\left(\frac1{|1-t_jr|^2}+\frac1{|1+t_jr|^2}\right),
+ \qquad H=YD .
+\]
+By the verification in Sections 12--13,
+\[
+ B\le D,\qquad B\le0.965D\quad (|r|\ge3.5).
+\]
+$H$ is positive harmonic in $\HH$. Put $a=\sum c_j$, $b=\sum c_j t_j^2/(1-t_j^2)$. With $\dd m_s=\dd u/(\pi s u)$ the sum rules give
+\[
+ \int H(r(u))\dd m_s\le\sum_j\frac{c_j}{1-t_j^2s^2}\le a+bs^2,
+ \qquad a<0.835246653,\quad b<0.0093 .
+\]
+Here and below $H$ at any regular real boundary value is zero.
+\page{4 \quad A quantitative cost for spectral width}
+Put $v=\log(u/p^2)$ so $\dd m_s=\dd v/(\pi s)$. The thermal weight satisfies
+\[
+ 1-W(u)\ge\min\{0.18v^2,0.035\}.
+\]
+Here are details of the numerical slack. At $x=p\ee^{v/2}$ the negative second derivative of $\log W$ with respect to $v$ is
+\[
+ C(x)=\frac{x}{4}\left(\coth(x/2)-\frac{x/2}{\sinh^2(x/2)}\right).
+\]
+This is positive and increasing. The derivative of $\coth h-h/\sinh^2h$ is $2(h\coth h-1)/\sinh^2h>0$ and the bracket in $C$ tends to zero at zero. For $|v|\le d_0=0.46$, Taylor integration from the maximum gives
+\[
+ -\log W\ \ge\ v^2\int_0^1(1-t)C(p\ee^{-td_0/2})\dd t
+ \ \ge\ K v^2,\quad
+ K=\sum_{j=1}^4\frac{1-(2j-1)/8}{4}C(p\ee^{-jd_0/8}).
+\]
+The script \texttt{thermal.py} brackets $p$ by bisection, obtains $K>0.19016$ and verifies $1-\exp(-Kd_0^2)>0.18d_0^2>0.035$. Concavity of $1-\ee^{-Kz}$ for $z\ge0$ and monotonicity away from the peak prove the bound.
+
+Write $\delta=0.035$, $\beta=0.18$, $M=2.6$. On $|r|\le3.5$ we have $F\le\log(13.25)<M$. For any part of the spectrum restricted to this region, of integrated unweighted transfer $L=\int_{\rm part}F\dd m_s$, we obtain
+\[
+ \int_{\rm part}(1-W)F\dd m_s
+ \ge (\delta L-E)s^2,\qquad E=\frac{4 M\delta}{3\pi}\sqrt{\frac{\delta}{\beta}} .
+\]
+Indeed subtract the loss from $\delta s^2 F$ pointwise. Its excess is at most $M(\delta s^2-\beta v^2)_+$, whose integral over all log frequencies is $Es^2$.
+
+\page{5 \quad A uniform bound and the dilute problem}
+For $|r|\ge3.5$ we have $WF\le (1-\delta)H$. For smaller $|r|$, combine the inequalities of Section 4 and $F\le H$. Everywhere we have
+\[
+ WF\le(1-\delta s^2)H+M(\delta s^2-\beta v^2)_+.
+\]
+Integrating gives
+\[
+ P(s)\le a-(\delta a-b-E)s^2
+        <0.835246653-0.00294s^2 ,
+\]
+since $\delta a-b-E=0.0029425326\ldots$ with the specified atoms. The small difference between $a$ and the true intercept matters at small $s$.
+
+\subt{An auxiliary optimization on the whole line}
+For a compactly supported probability measure $\mu$ on $\R$, let $f(z)=\int (t-z)^{-1}\dd\mu(t)$. Define
+\[
+ A=\sup_\mu \frac1\pi\int_\R F(f(t))\dd t .
+\]
+This number is at most $a$. Apply the same transforms $f/(1\pm t_j f)$, each still of total mass one, and integrate the boundary imaginary parts on the full line. Section 11 gives $A>0.8352425527$ by one explicit band. We now justify that this auxiliary problem gives the actual dilute limit and controls its approach to second order.
+
+\subt{Scaling check}
+If the measure has mass $m>0$ instead, its transform evaluated at $mz$ is the transform of a probability measure, by pushing the measure forward under $t\mapsto t/m$ and dividing by $m$. Thus its integral of $F$ is at most $m\pi A$. Changing the frequency scale does not change this constant. A translation also has no effect on the full-line integral.
+
+The next two sections construct measures approaching $A$ which are even and supported in one fixed bounded interval. This uniformity is used to place the trial spectra near the thermal peak.
+
+\page{6 \quad A harmonic obstacle}
+For integer $N>2$ take the upper half-disk $G_N=\{z\in\HH:|z|<N\}$. Let $U_N$ be the least continuous superharmonic majorant of $F$ there, with boundary data $F$. It is even in the real coordinate, harmonic wherever $U_N>F$, and
+\[
+         F\le U_N\le\min\{H,\pi Y/2\}.
+\]
+The minimum on the right extends continuously as zero on the diameter even at poles, and is an admissible majorant. Also $U_N$ increases with $N$ on nested domains by restriction.
+
+\subt{Details of the construction}
+Take the pointwise infimum over functions continuous on the closure, superharmonic in the interior and at least $F$ everywhere. For any tolerance $\eta>0$ there is a member $V$ satisfying $V\le F+\eta$ on the whole boundary. Use the minimum above along the diameter. At each point $z_0$ on the circular arc use $F(z_0)+\eta/2$ plus a sufficiently large positive multiple of $N^2-\re(\bar z_0 z)$, then take a finite minimum using compactness. Thus the infimum equals $F$ on the boundary.
+
+To see continuity, replace any member $w$ by $\min(w,V)$, so it is bounded above by $V$. For a sufficiently small shift $h$, also take the minimum with $w(z+h)+2\eta$ where $z+h$ is in the domain, using the replaced $w$. This pastes continuously as a superharmonic function since at the internal interface $w(z)\le V(z)< F(z+h)+2\eta$. The new function is at least $F$ by uniform continuity. Taking infima gives $U_N(z)\le U_N(z+h)+2\eta$ and the reverse comparison by shifting back. This proves continuity. The super-mean inequality passes to the infimum by comparison with each member.
+
+On a sufficiently small closed disk about any point with strict separation, the minimum of $U_N$ exceeds the maximum of $F$. Harmonic replacement there lowers the superharmonic function and preserves admissibility, so leaves it unchanged. This proves harmonicity. The pasting statements also follow directly by local harmonic comparison.
+
+\subt{A uniform inner half-disk}
+On $|z|=2$ use Section 2 and compare with $Y(\log3)/2$ on the half-disk. Thus $U_N\ge Y(\log3)/2$ there. In $|z|<0.3$ we have strict separation in $\HH$, giving harmonicity up to odd reflection across the diameter.
+
+\page{7 \quad Realizing the boundary slope}
+Let $A_N=\partial_Y U_N(0)$. We show there is an even probability measure supported in $[-7,7]$ with full-line score $A_N$. Let $\Omega$ be the component of $\{U_N>F\}$ containing the inner open half-disk. Use a holomorphic universal covering of $\Omega$ from the disk, which exists by uniformization since $\Omega$ is bounded. No simple connectivity of $\Omega$ is needed.
+
+Lift the inclusion of the inner half-disk to an inverse branch of the covering. This branch is injective. Its modulus tends to one at each point of the open diameter, since otherwise a compact subsequence in the disk would map to a boundary point. Locally take the logarithm of the modulus near the diameter, where the branch is nonzero. Odd harmonic reflection and a local harmonic conjugate extend the branch analytically, with values on the unit circle on the diameter. The derivative is nonzero there by the boundary point lemma applied to the log modulus. Distinct diameter points cannot have the same image, since their local interior images would overlap, contradicting injectivity.
+
+Send the disk to $\HH$ with the image of zero sent to infinity. A positive scaling and real translation normalize the inverse branch to
+\[
+                  \phi(z)=-1/z+O(z).
+\]
+Its leading sign follows from mapping the upper side to $\HH$. Reflection gives a meromorphic univalent map of $|z|<0.3$, since the two open halves map into disjoint halves and the diameter maps injectively into the extended real line. Write $f:\HH\to\Omega$ for the normalized covering. The inverse near infinity gives $f(\zeta)=-1/\zeta+O(\zeta^{-3})$. By symmetry $-\overline{f(-\bar\zeta)}=f(\zeta)$. Indeed the reflected covering has an inverse branch with the same normalization. Equivalence of universal coverings with a chosen lift identifies the branches by an automorphism of $\HH$, and this normalization leaves only the identity.
+
+Any finite omitted value $w$ of $\phi$ satisfies $|w|\le2/0.3$ by the classical second-coefficient bound for the normalized univalent function $-1/(\phi-w)=z-wz^2+\cdots$ on that disk. Thus the inverse extends across the real line for $|\zeta|>7$ and is real there. It agrees with $f$ throughout the upper exterior by continuation. Section 3 now gives a probability measure supported in $[-7,7]$, even by symmetry.
+\page{8 \quad Identifying the dilute optimum}
+The bounded analytic covering $f$ has boundary values almost everywhere, and at such points they lie on $\partial\Omega$. Indeed if the limit along a vertical segment were interior, take a small evenly covered neighborhood. The final connected part of the segment would remain in one sheet and converge to an interior point by the local inverse, which is impossible. Thus $U_N(f)=F(f)$ in the boundary values, by continuity and the choice of boundary data. Inside $\HH$, $U_N\circ f$ is bounded harmonic. The Poisson formula at $iL$, multiplied by $L$, gives on sending $L$ to infinity
+\[
+ A_N=\lim_{L\to\infty} L U_N(f(iL))
+     =\frac1\pi\int_{\R}F(f(t))\dd t .
+\]
+Use $f(iL)=i/L+O(L^{-3})$ and monotone convergence for the kernel factor $L^2/(L^2+t^2)$. In particular $A_N\le A$.
+
+Let $U=\lim U_N$ on $\HH$. It is a finite superharmonic majorant by monotone convergence in the super-mean inequality and lower semicontinuity. Near the origin the odd extensions are harmonic and uniformly bounded by $\pi |Y|/2$. Local convergence of derivatives follows by the harmonic interior formula, so $U_Y(0)=\lim A_N$.
+
+For any probability transform $g$ as in Section 5, $U\circ g$ is positive superharmonic with lower boundary limits at least $F(g)$ almost everywhere along vertical lines. Hence it dominates the Poisson integral of those data. For clarity, first use a horizontal line at height $\eta>0$, taking continuous compactly supported minorants of the nonnegative lower semicontinuous data there. Compare on large half-disks and send the radius to infinity since each such Poisson integral decays at infinity. Increase the minorants to the data, then let $\eta\downarrow0$ using Fatou. This argument will also apply to $r$ in Section 10.
+
+At $iL$ use $g(iL)=i/L+O(L^{-2})$. The same kernel limit gives
+\[
+ U_Y(0)\ge\frac1\pi\int_\R F(g(t))\dd t.
+\]
+Consequently $A=U_Y(0)=\lim A_N$. This identification controls the exact intercept even if the finite list of atoms in Section 3 is suboptimal.
+
+\page{9 \quad Placing a band at the peak}
+Use the even measure $\mu_N$ and transform $f$ from Sections 7--8. For $\eta>0$ small let
+\[
+       r(u)= f\left(\frac{u/p^2-1}{\eta}\right),\qquad
+       s=r(0)=\int\frac{\eta}{1+\eta t}\dd\mu_N(t).
+\]
+This is admissible for $7\eta<1$ and $s<1$, by translating and scaling the positive measure. The second expression increases strictly with $\eta$ there, with $s=\eta+O(\eta^3)$ uniformly in $N$ for $\eta\le1/14$, by evenness. Thus every sufficiently small $s$ occurs, and $\eta=s+O(s^3)$ uniformly. For this material the normalized transfer is
+\[
+  \frac{\eta}{\pi s}\int_{-7}^7
+       \frac{W(p^2(1+\eta t))}{1+\eta t}\,F(f(t))\dd t .
+\]
+Outside this interval $f$ has real boundary values. In the integral $F(f(t))$ is even and has integral $\pi A_N$. The weight quotient equals $1-\eta t+O(\eta^2)$ uniformly by stationarity at the peak. The odd term integrates to zero. Since $A_N$ is uniformly bounded, we have
+\[
+                     P(s)\ge A_N-O(s^2).
+\]
+Sending $N$ to infinity gives $P(s)\ge A-O(s^2)$. No estimate of the convergence rate of $A_N$ is needed.
+
+\subt{A harmonic comparison at the static boundary}
+On $|r|<0.3$ the odd harmonic function $H-U$ is nonnegative on the upper side. Set $V=(H-U)/Y$ with the continuous derivative value at zero height. Regarding $Y$ as the radius in three coordinates gives a nonnegative harmonic function on the four-dimensional ball, since
+\[
+        V_{XX}+V_{YY}+\frac2Y V_Y=0 .
+\]
+Even analytic expansion in $Y$ gives smooth extension to the axis. $V$ is even in $X$, and $V(0)=a-A<0.00000411$.
+
+\page{10 \quad The quadratic loss}
+At an axial point $x$ in that ball the four-dimensional Poisson kernel on a sphere of radius $R>|x|$, with probability surface measure, is $(1-\alpha^2)/(1+\alpha^2-2\alpha t)^2$, where $\alpha=x/R$ and $t$ is the axial direction cosine. Average $t$ and $-t$ by symmetry and use convexity of the reciprocal square. Sending $R$ to $0.3$ gives
+\[
+ V(x,0)\ge V(0)\frac{1-\alpha^2}{(1+\alpha^2)^2}
+         \ge V(0)(1-3\alpha^2),\qquad \alpha=x/0.3 .
+\]
+For $0<s\le0.07$ apply the Poisson comparison of Section 8 to $U\circ r$ at $-\ell+i\epsilon$, $\ell>0$. Divide by $\epsilon$ and send it to zero. By analyticity of $r$ and harmonicity of $U$ near $r(-\ell)\in[0,s]$, we have
+\[
+ \frac1\pi\int_0^\infty\frac{F(r(u))}{(u+\ell)^2}\dd u
+      \le U_Y(r(-\ell))r'(-\ell).
+\]
+Here $U_Y(x)$ denotes the derivative at $(x,0)$. Integrate in $\ell$ and use $U_Y(x)=D(x)-V(x,0)$ to get
+\[
+ \int F\dd m_s\le\frac1s\int_0^s U_Y(x)\dd x
+ \le A+\left(b+\frac{a-A}{0.3^2}\right)s^2 < A+0.0095s^2 .
+\]
+Indeed $D(x)=\sum c_j(1+t_j^2x^2)/(1-t_j^2x^2)^2$ is the derivative of $\sum c_j x/(1-t_j^2x^2)$.
+
+Suppose a trial gives $\int WF\dd m_s>A-0.002s^2$. On $|r|\ge3.5$, $H-F\ge\delta F$, so the $F$ integral there is at most $(a-A+(b+0.002)s^2)/\delta$ by Section 3. The $F$ integral on the rest therefore exceeds $0.833$. By Section 4 the loss exceeds $(0.833\delta-E)s^2>0.012s^2$, contradicting the last display. This proves $P(s)\le A-0.002s^2$ for these $s$.
+
+For $s\ge0.07$ use Section 5 and $0.00294-0.00000411/0.07^2>0.002$. With Section 9 this proves the asserted order and global comparison. The constants used here are checked in \texttt{thermal.py}.
+
+\page{11 \quad An explicit trial and a comparison}
+Let $\zeta$ be the solution of $t=-\zeta-1/\zeta$ in the upper unit half-disk for $t\in\HH$. This branch is asymptotic to $-1/t$ and has $\zeta=\ee^{i\theta}$ at $t=-2\cos\theta$ for $0<\theta<\pi$. Put
+\[
+ f(t)=Q(\zeta),\qquad Q(z)=\sum_{j=0}^{15}p_j z^{2j+1}
+\]
+with coefficients in \texttt{band.json} divided by $10^9$. They satisfy $p_0>\sum_{j\ge1}(2j+1)|p_j|$ and $p_0>1+\sum_{j\ge1}|p_j|$. The first condition ensures $\im Q>0$ on the open upper semicircle by $|\sin k\theta|\le k\sin\theta$, hence in the interior by harmonicity. It also gives a positive derivative on $[-1,1]$. Section 3 gives a positive measure on $[-2,2]$ of mass $p_0$. Therefore
+\[
+ A\ge\frac{2}{\pi p_0}\int_0^\pi
+       \sin\theta\, F(Q(\ee^{i\theta}))\dd\theta
+       =0.8352425527204272\ldots .
+\]
+For a finite $s$, solve $Q(\zeta_0)=s$ on $(0,1)$ and use $\eta=\zeta_0/(1+\zeta_0^2)$ in Section 9 with this $f$. Then $2\eta<1$ and $r(0)=s$ exactly.
+
+\subt{A single Lorentzian in the rescaled problem}
+The profile $-1/(t+i\gamma)$ has a probability density with unbounded support and serves here as a full-line comparison. For $d_q=\ee^{-q}$ the transmission is
+\[
+ \frac{4\gamma^2d_q^2}
+ {((t-d_q)^2+\gamma^2)((t+d_q)^2+\gamma^2)}.
+\]
+Its integral in $\dd t/\pi$ is $2\gamma d_q^2/(\gamma^2+d_q^2)$ by residues. Integration with $q\dd q$ gives $-\gamma\Li(-1/\gamma^2)/2$, consistent with \cite[Eq.~(10)]{p} after normalization. The maximum is $0.680073259469\ldots$. In $v=1/\gamma^2$ its derivative has the opposite sign to $-\Li(-v)-2\log(1+v)$. The latter starts at zero. Its derivative has the sign of $\log(1+v)-2v/(1+v)$, decreasing then increasing through zero. The unique positive maximizing root lies in $(20,21)$, verified by bisection.
+\page{12 \quad Certifying the whole reflection plane}
+The majorant check is independent of the thermal frequency and the material. Use $X,Y\ge0$ by symmetry. Outside $[0,32]^2$, Section 2 bounds $B$ by $\pi\log(1025)/64$ by differentiation, smaller than $0.965c_0$, where $c_0$ is the weight at node zero. The remaining square is recursively quartered.
+
+On $15/16\le X\le17/16$ and $0\le Y\le1/16$, bound $\im h$ first on the real axis by $\pi/16$. Along a vertical segment with height $t$ the modulus $|1-r^2|$ is between $t$ and one. Integrating $|h'|\le16(-\log t+\pi)/15$ gives
+\[
+ B\le\frac{16}{15}\left(\frac\pi{16}+\frac{1+\log16+\pi}{15}\right)
+ < \sum_j \frac{c_j}{1+290t_j^2/256}\le D .
+\]
+The last inequality follows from the mean of the two reciprocal denominators and $X^2+Y^2\le290/256$. Near poles one can instead use $B\le\pi/2$ and a direct lower bound for $D$ from upper bounds on individual denominators.
+
+\subt{Interpolation on the remaining squares}
+Use scale $l=0.965$ if a square reaches $R\ge3.5$, and $l=1$ otherwise. On a square of side $h_0$ where both pure second derivatives of a function have absolute value bounded by $K_0$, the error of bilinear interpolation is at most $K_0 h_0^2/4$ by two one-dimensional estimates. The interpolant is a convex combination of the four values. All squared radii used for the scale decision in \texttt{majorant.py} are exact in binary arithmetic at the allowed dyadic depths.
+
+For $X\le1/2$ apply this rule to $lD-B$. Since $B=\int_0^1\im h'(tX+iY)\dd t$, both second derivatives of $B$ are bounded by $8$. Indeed
+\[
+ h'(z)=\int_0^1\frac{z}{1-tz^2}\dd t,
+\]
+and the integrand is the average of $z/(1\pm\sqrt t\,z)$. Differentiating twice gives a bound $\int_0^1 2t/(1-1/2)^3\dd t=8$.
+
+\page{13 \quad Remainders and an independent check}
+For $X\ge1/2$ interpolate $lXD-\im h$ instead. The contribution of $\im h$ to the second derivative bound is at most
+\[
+ |h''(r)|\le\frac2{|1-r^2|}
+        +\frac{|\log |1-r^2||+\pi}{|r|^2}.
+\]
+At $Y=0,X>1$ use the smooth local continuation from above. For a signed node $t$ let $d=|1-tr|$. The kernel $1/d^2$ has gradient norm at most $2|t|/d^3$ and Hessian norm at most $6t^2/d^4$, by radial differentiation. Multiplying it by $X$ gives the bound $6Xt^2/d^4+4|t|/d^3$. The constant term has zero second derivative in either calculation. Use the indicated weights, interval bounds over the square, and $l\le1$.
+
+The 112-bit ball calculation in \texttt{majorant.py} accepted 42,691 squares at maximum depth 17. Unresolved squares fail the check when the depth limit is reached. The certificate consists of the atoms, since the subpartition is regenerated. Tests in \texttt{checks.py} include false constant majorants and insufficient depth.
+
+\subt{A separate first derivative calculation}
+The 166-bit check in \texttt{gradient.py} bounds the variation from the center by the half-side times the sum of the two suprema of the absolute first derivatives of $lXD-\im h$. For $X\ge1$ it uses $\log(r^2-1)-i\pi$ in $h'$. For $|r|>1$ it evaluates the center using
+\[
+ \im h(r)=(\pi-2\arg r)\log |r|-\tfrac12\im\Li(1/r^2).
+\]
+At $X\le1/1024$ it compares to $B(0,Y)$, using evenness and the second derivative bound of Section 12 refined to $(1-1/1024)^{-3}$. The resulting error is below $2\cdot10^{-6}$. It bounds $D$ from below by $\sum c_j/(1+t_j^2R^2)$ there. For $R<0.4$ use $B\le0.4\pi/2$ and the same lower estimate. The two implementations share the analytic tail and branch estimates. Running them is a check on the interval calculations, not a verification of the obstacle argument.
+
+\page{14 \quad Trial quadrature and finite comparisons}
+Use symmetry about $\theta=\pi/2$ in Section 11. Write $\alpha=\pi/2-\theta$ on the first half and $Q=i g(\alpha)$, where
+\[
+ g(\alpha)=\ee^{-i\alpha}b(\alpha),\qquad
+ b(\alpha)=\sum_j(-1)^j p_j\ee^{-2ij\alpha}.
+\]
+Here $\re b>1$, $|g|>1$, and $g$ has positive real and negative imaginary parts in the open interval. For the last assertion apply the sine estimate of Section 11 also to the complementary angle. Thus
+\[
+ \Li(-g^2)=-\Li(-1/g^2)-\frac{\pi^2}{6}
+                  -2(\log b-i\alpha)^2 .
+\]
+This inversion follows by differentiation and evaluation at $g=1$. The expression at $-\alpha$ gives conjugation on the real axis, supplying analytic formulas for real and imaginary parts by sums and differences. The ball integrator in \texttt{band.py} checks branches and denominators, integrating from $2^{-60}$ to $\pi/2$. The initial omitted interval is bounded in absolute contribution using $F\le(\pi/2)\sum|p_j|$ and $W/(1+\eta t)\le1/(1-2\eta)$. The static inverse on $(0,1)$ is enclosed by bisection. The second implementation in \texttt{figure.py} solves the static moment directly by quadrature of the boundary imaginary part. It is a floating-point check.
+
+\begin{center}
+\begin{tabular}{@{}rll@{}}
+\toprule
+Static $s_1$ & Certified lower bound for $P(s_1)$ & Sufficient $s_2$ for strict decrease\\
+\midrule
+0.001 & 0.83524251955 & $s_2\ge0.04$\\
+0.04  & 0.83518945959 & $s_2\ge0.14$\\
+0.07  & 0.83507973915 & $s_2\ge0.24$\\
+0.50  & 0.82617604268 & \\
+0.999 & 0.79197395987 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+The third column follows by comparison with Section 5. A blank indicates no inference from that comparison. The decimals in the second column round the trial values downward.
+
+\page{15 \quad What remains open}
+\begin{center}
+\includegraphics[width=.985\textwidth]{transfer.png}
+\end{center}
+The partial bounds compare every positive static value to zero in the limiting sense and compare certain separated pairs. The two quadratic estimates have different coefficients. They permit local reversals even near zero.
+
+A proof of strict decrease must compare the full optimization classes for every pair. To refute it by a strict increase, a trial response at the larger static value must beat an upper bound at the smaller value. Equality of two suprema would also refute strictness and needs a proof. The scripts can check trial spectra and some uniform upper estimates. They do not decide general equality or optimality.
+
+\begin{thebibliography}{9}
+\bibitem{zm} L. Zhang and O. D. Miller, \href{https://arxiv.org/abs/2007.13508v1}{Optimal materials for maximum near-field radiative heat transfer}, Sections II and IV, especially Eq.~(8).
+\bibitem{p} M. Pascale and G. T. Papadakis, \href{https://arxiv.org/abs/2207.01386v3}{Tight bounds and the role of optical loss in polariton-mediated near-field heat transfer}, Eqs.~(2), (4), (9)--(13).
+\bibitem{zmm} L. Zhang, F. Monticone and O. D. Miller, \href{https://arxiv.org/abs/2211.04457v1}{All electromagnetic scattering bodies are matrix-valued oscillators}, Supplementary Sections V and IX.
+\end{thebibliography}
+{\small Standard tools used in the proof include the Herglotz representation theorem, uniformization, the second coefficient bound for univalent maps, Schwarz reflection, Fatou's theorem and the Poisson formula.}
+
+\medskip
+{\small Xinglang Zhang and Zhiqing Cui contributed equally, including supervision and computing resources. OpenAI Codex (gpt-6.3-astra high) assisted with literature screening, derivation, programming, numerical checks, graphics and writing.}
+\end{document}
